@@ -18,7 +18,6 @@ import {
   type ShopProfile,
 } from "@/lib/ledger/local-state";
 import {
-  dispatchShopNotification,
   format24hInputToTimeLabel,
   formatTimeLabelTo24hInput,
   getNotificationPermissionState,
@@ -259,23 +258,6 @@ export function SettingsPageClient() {
     });
   }
 
-  async function handleTestReminder() {
-    setNotice(null);
-    if (permissionState !== "granted") {
-      const perm = await requestBrowserNotificationPermission();
-      setPermissionOverride(perm);
-      if (perm !== "granted") {
-        setNotice("Allow notifications in your browser to test reminders.");
-        return;
-      }
-    }
-    const sent = await dispatchShopNotification({
-      kind: "test",
-      businessName: activeProfile.businessName,
-    });
-    setNotice(sent ? "Test reminder sent." : "Notifications unavailable here.");
-  }
-
   function handleExportCsv() {
     const today = getTodayCalendarDate();
     triggerTextDownload(
@@ -327,12 +309,12 @@ export function SettingsPageClient() {
 
   return (
     <div className={isDark ? "dark" : ""}>
-      <div className="min-h-[100dvh] bg-[var(--bg-outer)] transition-colors duration-200 sm:py-4">
-        <div className="relative mx-auto flex min-h-[100dvh] max-w-[430px] flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)] sm:min-h-[calc(100dvh-2rem)] sm:overflow-hidden sm:rounded-[36px] sm:shadow-2xl">
+      <div className="h-[100dvh] overflow-hidden bg-[var(--bg-outer)] transition-colors duration-200 sm:py-4">
+        <div className="relative mx-auto flex h-full max-w-[430px] flex-col overflow-hidden bg-[var(--bg-canvas)] text-[var(--text-primary)] sm:h-[calc(100dvh-2rem)] sm:rounded-[36px] sm:shadow-2xl">
           {view === "menu" ? (
             <>
               {/* Minimal App Bar */}
-              <header className="flex items-center justify-between px-6 pt-6 pb-3">
+              <header className="flex shrink-0 items-center justify-between px-6 pt-[max(1.5rem,env(safe-area-inset-top))] pb-3">
                 <div className="flex items-center gap-3">
                   <Link
                     href="/"
@@ -354,7 +336,7 @@ export function SettingsPageClient() {
                 </Link>
               </header>
 
-              <main className="flex-1 space-y-5 overflow-y-auto px-6 pt-2 pb-10">
+              <main className="min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain px-6 pt-2 pb-10">
                 {/* Store Identity Card */}
                 <button
                   type="button"
@@ -517,26 +499,6 @@ export function SettingsPageClient() {
                     </button>
                   )}
 
-                  {(openingReminderEnabled || closingReminderEnabled) && (
-                    <button
-                      type="button"
-                      onClick={() => void handleTestReminder()}
-                      className="flex w-full items-center justify-between px-4 py-3.5 text-left transition active:opacity-75"
-                    >
-                      <div className="flex items-center gap-3">
-                        <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-500 text-white shadow-xs">
-                          <SparkBellIcon />
-                        </span>
-                        <span className="text-[15px] font-semibold text-[var(--text-primary)]">
-                          Test Notification
-                        </span>
-                      </div>
-                      <span className="rounded-full bg-[var(--bg-subtle)] px-3 py-1 text-[12px] font-bold text-[var(--text-primary)]">
-                        Send
-                      </span>
-                    </button>
-                  )}
-
                   <div className="flex items-center justify-between px-4 py-3.5">
                     <div className="flex items-center gap-3">
                       <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-zinc-900 text-white shadow-xs dark:bg-zinc-200 dark:text-zinc-900">
@@ -583,7 +545,7 @@ export function SettingsPageClient() {
             /* Store Details & Hours Editor */
             <form
               onSubmit={handleSaveStore}
-              className="flex flex-1 flex-col justify-between px-6 pt-6 pb-8"
+              className="min-h-0 flex-1 space-y-6 overflow-y-auto overscroll-contain px-6 pt-[max(1.5rem,env(safe-area-inset-top))] pb-0"
             >
               <div>
                 <header className="flex items-center justify-between pb-6">
@@ -697,13 +659,15 @@ export function SettingsPageClient() {
                 </div>
               </div>
 
-              <button
-                type="submit"
-                disabled={savingProfile}
-                className="h-13 w-full rounded-full bg-[var(--cta-bg)] text-[15px] font-bold text-[var(--cta-fg)] transition active:scale-[0.98] disabled:opacity-50"
-              >
-                {savingProfile ? "Saving..." : "Save changes"}
-              </button>
+              <div className="sticky bottom-0 -mx-6 shrink-0 bg-[var(--bg-canvas)] px-6 pt-2 pb-[max(1rem,env(safe-area-inset-bottom))]">
+                <button
+                  type="submit"
+                  disabled={savingProfile}
+                  className="h-13 w-full rounded-full bg-[var(--cta-bg)] text-[15px] font-bold text-[var(--cta-fg)] transition active:scale-[0.98] disabled:opacity-50"
+                >
+                  {savingProfile ? "Saving..." : "Save changes"}
+                </button>
+              </div>
             </form>
           )}
         </div>
@@ -842,25 +806,6 @@ function InstallIcon() {
       <path d="M12 3v12" />
       <path d="m7 10 5 5 5-5" />
       <path d="M5 21h14" />
-    </svg>
-  );
-}
-
-function SparkBellIcon() {
-  return (
-    <svg
-      width="17"
-      height="17"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
-      <path d="M13.73 21a2 2 0 0 1-3.46 0" />
     </svg>
   );
 }

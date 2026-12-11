@@ -45,7 +45,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="min-h-[100dvh] antialiased">
+      <body className="h-full antialiased">
         <OfflineSyncProvider>{children}</OfflineSyncProvider>
       </body>
     </html>

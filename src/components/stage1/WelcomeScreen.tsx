@@ -49,8 +49,8 @@ export function WelcomeScreen() {
   const isLastStep = activeStep === INTRO_STEPS.length - 1;
 
   return (
-    <main className="relative flex min-h-[100dvh] flex-col overflow-hidden bg-[var(--bg-canvas)] text-[var(--text-primary)] sm:min-h-[calc(100dvh-2rem)]">
-      <header className="relative z-10 flex items-center justify-between px-5 pt-5">
+    <main className="relative flex h-[100dvh] flex-col overflow-hidden bg-[var(--bg-canvas)] text-[var(--text-primary)] sm:h-[calc(100dvh-2rem)]">
+      <header className="relative z-10 flex shrink-0 items-center justify-between px-5 pt-[max(1.25rem,env(safe-area-inset-top))]">
         <Link
           href="/"
           aria-label="Kudilog home"
@@ -68,7 +68,7 @@ export function WelcomeScreen() {
 
       <section
         aria-live="polite"
-        className="relative z-10 flex flex-1 flex-col justify-center px-6 pb-8 pt-10"
+        className="relative z-10 flex min-h-0 flex-1 flex-col justify-center overflow-y-auto overscroll-contain px-6 pb-5 pt-5"
       >
         <div className="mx-auto flex w-full max-w-sm flex-col items-center text-center">
           <div className="relative mb-10 flex h-52 w-52 items-center justify-center rounded-[42px] bg-[var(--bg-subtle)]">
@@ -102,7 +102,7 @@ export function WelcomeScreen() {
       </section>
 
       <footer
-        className="relative z-10 px-6 pt-10 pb-8"
+        className="relative z-10 shrink-0 px-6 pt-5 pb-[max(1rem,env(safe-area-inset-bottom))]"
         style={{
           background:
             "radial-gradient(135% 110% at 50% 100%, #047857 0%, #10B981 48%, rgba(16,185,129,0) 100%)",

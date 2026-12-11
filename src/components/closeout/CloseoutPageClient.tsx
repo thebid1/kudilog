@@ -428,10 +428,10 @@ export function CloseoutPageClient({
 
   return (
     <div className={isDark ? "dark" : ""}>
-      <div className="min-h-[100dvh] bg-[var(--bg-outer)] transition-colors duration-200 sm:py-4">
+      <div className="h-[100dvh] overflow-hidden bg-[var(--bg-outer)] transition-colors duration-200 sm:py-4">
         <form
           onSubmit={handleSubmit}
-          className="relative mx-auto flex min-h-[100dvh] max-w-[430px] flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)] sm:min-h-[calc(100dvh-2rem)] sm:overflow-hidden sm:rounded-[36px] sm:shadow-2xl"
+          className="relative mx-auto flex h-full max-w-[430px] flex-col overflow-hidden bg-[var(--bg-canvas)] text-[var(--text-primary)] sm:h-[calc(100dvh-2rem)] sm:rounded-[36px] sm:shadow-2xl"
           style={{
             backgroundImage:
               "radial-gradient(120% 34% at 50% 0%, rgba(16, 185, 129, 0.22) 0%, rgba(16, 185, 129, 0.05) 55%, rgba(16, 185, 129, 0) 100%)",
@@ -469,7 +469,7 @@ export function CloseoutPageClient({
           </header>
 
           {/* Scrollable Open-Canvas Entry Flow */}
-          <div className="flex-1 space-y-8 overflow-y-auto px-6 pt-4 pb-10">
+          <div className="min-h-0 flex-1 space-y-8 overflow-y-auto overscroll-contain px-6 pt-4 pb-10">
             {/* Title + Hero Liquid Figures (Directly on Canvas) */}
             <section className="animate-fade-up space-y-5">
               <div className="flex items-end justify-between">

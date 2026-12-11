@@ -6,7 +6,7 @@ export type NotificationPermissionState =
   | "default"
   | "unsupported";
 
-export type ShopReminderKind = "open" | "close" | "test";
+export type ShopReminderKind = "open" | "close";
 
 export function parseShopTimeToMinutes(timeLabel: string): number | null {
   const trimmed = timeLabel.trim();
@@ -157,23 +157,15 @@ export async function dispatchShopNotification(params: {
   const title =
     params.kind === "open"
       ? `Open ${params.businessName}`
-      : params.kind === "close"
-        ? `Close out ${params.businessName}`
-        : `${params.businessName} reminders active`;
+      : `Close out ${params.businessName}`;
 
   const body =
     params.kind === "open"
       ? `Opening hour (${params.timeLabel ?? "morning"}) — record today's starting Cash & POS in 10 seconds.`
-      : params.kind === "close"
-        ? `Closing hour (${params.timeLabel ?? "evening"}) — count Cash & POS to save today's profit.`
-        : "You'll get notified at your store's opening and closing times.";
+      : `Closing hour (${params.timeLabel ?? "evening"}) — count Cash & POS to save today's profit.`;
 
   const targetUrl =
-    params.kind === "open"
-      ? "/open"
-      : params.kind === "close"
-        ? "/closeout"
-        : "/";
+    params.kind === "open" ? "/open" : "/closeout";
 
   try {
     if ("serviceWorker" in navigator) {

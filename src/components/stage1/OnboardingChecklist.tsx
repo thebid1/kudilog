@@ -76,7 +76,7 @@ export function OnboardingChecklist({ onComplete }: OnboardingChecklistProps) {
 
   return (
     <div
-      className="relative flex min-h-[100dvh] flex-col justify-between bg-[var(--bg-canvas)] px-6 pt-6 pb-8 transition-all duration-500 sm:min-h-[calc(100dvh-2rem)]"
+      className="relative flex h-[100dvh] flex-col overflow-hidden bg-[var(--bg-canvas)] px-6 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] transition-all duration-500 sm:h-[calc(100dvh-2rem)]"
       style={topWash ? { backgroundImage: topWash } : undefined}
     >
       {/* Top Minimal Header */}
@@ -93,7 +93,7 @@ export function OnboardingChecklist({ onComplete }: OnboardingChecklistProps) {
       </div>
 
       {/* Progressive Vertical Checklist */}
-      <div className="my-auto flex flex-col justify-center space-y-6 pt-12">
+      <div className="flex min-h-0 flex-1 flex-col justify-center space-y-4 py-3">
         {/* Step 0: Store Name */}
         <ChecklistRow
           active={phase === 0}
@@ -166,7 +166,7 @@ export function OnboardingChecklist({ onComplete }: OnboardingChecklistProps) {
       </div>
 
       {/* Bottom Interactive Input / Pill Controls */}
-      <div className="min-h-[92px] pt-4">
+      <div className="shrink-0 pt-3">
         {phase === 0 && (
           <form
             onSubmit={(e) => {

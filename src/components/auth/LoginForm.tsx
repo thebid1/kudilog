@@ -144,9 +144,9 @@ export function LoginForm({
   }
 
   return (
-    <div className="min-h-[100dvh] bg-[var(--bg-outer)] sm:py-4">
+    <div className="h-[100dvh] overflow-hidden bg-[var(--bg-outer)] sm:py-4">
       <div
-        className="relative mx-auto flex min-h-[100dvh] max-w-[430px] flex-col justify-between overflow-hidden bg-[var(--bg-canvas)] px-6 pt-6 pb-8 text-[var(--text-primary)] sm:min-h-[calc(100dvh-2rem)] sm:rounded-[36px] sm:shadow-2xl"
+        className="relative mx-auto flex h-full max-w-[430px] flex-col overflow-hidden bg-[var(--bg-canvas)] px-6 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] text-[var(--text-primary)] sm:h-[calc(100dvh-2rem)] sm:rounded-[36px] sm:shadow-2xl"
         style={{
           backgroundImage:
             "radial-gradient(120% 48% at 50% 0%, rgba(16, 185, 129, 0.36) 0%, rgba(16, 185, 129, 0.1) 54%, rgba(16, 185, 129, 0) 100%)",
@@ -164,7 +164,7 @@ export function LoginForm({
         </div>
 
         {/* Main Form Section */}
-        <div className="my-auto space-y-6 py-6">
+        <div className="min-h-0 flex-1 space-y-6 overflow-y-auto overscroll-contain py-6">
           <div className="space-y-2.5">
             <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--cta-bg)] text-[var(--cta-fg)] shadow-sm">
               <KudilogMark size={24} />

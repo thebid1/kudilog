@@ -44,6 +44,8 @@
 
 html,
 body {
+  height: 100%;
+  overflow: hidden;
   background-color: var(--bg-outer);
   color: var(--text-primary);
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI",

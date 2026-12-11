@@ -109,10 +109,10 @@ export function OpenDayPageClient({ initialDate }: OpenDayPageClientProps) {
 
   return (
     <div className={isDark ? "dark" : ""}>
-      <div className="min-h-[100dvh] bg-[var(--bg-outer)] transition-colors duration-200 sm:py-4">
+      <div className="h-[100dvh] overflow-hidden bg-[var(--bg-outer)] transition-colors duration-200 sm:py-4">
         <form
           onSubmit={handleSubmit}
-          className="relative mx-auto flex min-h-[100dvh] max-w-[430px] flex-col justify-between bg-[var(--bg-canvas)] text-[var(--text-primary)] sm:min-h-[calc(100dvh-2rem)] sm:overflow-hidden sm:rounded-[36px] sm:shadow-2xl"
+          className="relative mx-auto flex h-full max-w-[430px] flex-col justify-between overflow-hidden bg-[var(--bg-canvas)] text-[var(--text-primary)] sm:h-[calc(100dvh-2rem)] sm:rounded-[36px] sm:shadow-2xl"
           style={{
             backgroundImage:
               "radial-gradient(120% 38% at 50% 0%, rgba(16, 185, 129, 0.28) 0%, rgba(16, 185, 129, 0.06) 55%, rgba(16, 185, 129, 0) 100%)",
@@ -145,7 +145,7 @@ export function OpenDayPageClient({ initialDate }: OpenDayPageClientProps) {
           </header>
 
           {/* Main Open-Canvas Content */}
-          <div className="my-auto space-y-8 px-6 py-6">
+          <div className="min-h-0 flex-1 space-y-8 overflow-y-auto overscroll-contain px-6 py-6">
             <section className="animate-fade-up space-y-5">
               <div>
                 <p className="text-[13px] font-semibold text-[var(--text-secondary)]">

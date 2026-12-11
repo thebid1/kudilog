@@ -98,8 +98,8 @@ export function AccountProfileCard({
   }
 
   return (
-    <div className="min-h-[100dvh] bg-[var(--bg-outer)] sm:py-4">
-      <div className="mx-auto flex min-h-[100dvh] max-w-[430px] flex-col justify-between bg-[var(--bg-canvas)] px-6 pt-6 pb-8 text-[var(--text-primary)] sm:min-h-[calc(100dvh-2rem)] sm:rounded-[36px] sm:shadow-2xl">
+    <div className="h-[100dvh] overflow-hidden bg-[var(--bg-outer)] sm:py-4">
+      <div className="mx-auto flex h-full max-w-[430px] flex-col overflow-hidden bg-[var(--bg-canvas)] px-6 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] text-[var(--text-primary)] sm:h-[calc(100dvh-2rem)] sm:rounded-[36px] sm:shadow-2xl">
         <header className="flex items-center justify-between">
           <Link
             href="/"
@@ -113,7 +113,7 @@ export function AccountProfileCard({
           </span>
         </header>
 
-        <main className="my-auto space-y-6 py-6">
+        <main className="min-h-0 flex-1 space-y-6 overflow-y-auto overscroll-contain py-6">
           <div>
             <p className="text-[13px] font-semibold text-[var(--text-secondary)]">
               Shop Account

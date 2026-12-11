@@ -205,8 +205,8 @@ export function CreditHistoryPageClient({
 
   return (
     <div className={isDark ? "dark" : ""}>
-      <div className="min-h-[100dvh] bg-[var(--bg-outer)] transition-colors duration-200 sm:py-4">
-        <div className="relative mx-auto flex min-h-[100dvh] max-w-[430px] flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)] sm:min-h-[calc(100dvh-2rem)] sm:overflow-hidden sm:rounded-[36px] sm:shadow-2xl">
+      <div className="h-[100dvh] overflow-hidden bg-[var(--bg-outer)] transition-colors duration-200 sm:py-4">
+        <div className="relative mx-auto flex h-full max-w-[430px] flex-col overflow-hidden bg-[var(--bg-canvas)] text-[var(--text-primary)] sm:h-[calc(100dvh-2rem)] sm:rounded-[36px] sm:shadow-2xl">
           {/* Header */}
           <header className="flex items-center justify-between px-6 pt-5 pb-3">
             <Link
@@ -319,7 +319,7 @@ export function CreditHistoryPageClient({
           </div>
 
           {/* Chronological Timeline List */}
-          <main className="flex-1 overflow-y-auto px-6 py-3 pb-10">
+          <main className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 py-3 pb-10">
             {filteredItems.length === 0 ? (
               <p className="py-12 text-center text-sm text-[var(--text-muted)]">
                 No credit or repayment entries found.

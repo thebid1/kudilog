@@ -153,13 +153,13 @@ export function AppShell({
 
   return (
     <div className={isDark ? "dark" : ""}>
-      <div className="min-h-[100dvh] bg-[var(--bg-outer)] transition-colors duration-200 sm:py-4">
-        <div className="relative mx-auto flex min-h-[100dvh] max-w-[430px] flex-col overflow-hidden bg-[var(--bg-canvas)] text-[var(--text-primary)] sm:min-h-[calc(100dvh-2rem)] sm:rounded-[36px] sm:shadow-2xl">
+      <div className="h-[100dvh] overflow-hidden bg-[var(--bg-outer)] transition-colors duration-200 sm:py-4">
+        <div className="relative mx-auto flex h-full max-w-[430px] flex-col overflow-hidden bg-[var(--bg-canvas)] text-[var(--text-primary)] sm:h-[calc(100dvh-2rem)] sm:rounded-[36px] sm:shadow-2xl">
           {showSplash && <SplashScreen onFinish={handleFinishSplash} />}
 
           <>
               {/* Top Minimal Header */}
-              <header className="flex items-center justify-between px-6 pt-5 pb-2">
+              <header className="flex shrink-0 items-center justify-between px-6 pt-[max(1.25rem,env(safe-area-inset-top))] pb-2">
                 <div>
                   <h1 className="text-[22px] font-bold tracking-tight text-[var(--text-primary)]">
                     {activeTab === "home"
@@ -246,7 +246,7 @@ export function AppShell({
               </header>
 
               {/* Main Canvas Content */}
-              <main className="flex-1 overflow-y-auto px-6 pt-4 pb-24">
+              <main className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pt-4 pb-24">
                 {activeTab === "home" && (
                   <div className="animate-fade-up space-y-6">
                     {/* Open Canvas Balance Section */}
