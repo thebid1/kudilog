@@ -118,6 +118,28 @@ export function OfflineSyncProvider({ children }: { children: ReactNode }) {
         typeof navigator === "undefined" ? true : navigator.onLine !== false,
       );
 
+      if (
+        isSupabaseConfigured() &&
+        typeof navigator !== "undefined" &&
+        navigator.onLine !== false
+      ) {
+        void fetch("/api/profile", { credentials: "include" })
+          .then(async (response) => {
+            if (!response.ok) return null;
+            return (await response.json()) as {
+              profile?: BusinessProfileRow | null;
+            };
+          })
+          .then((profileJson) => {
+            if (profileJson?.profile && !cancelled) {
+              applyHydratedProfile(profileJson.profile);
+            }
+          })
+          .catch(() => {
+            // Profile hydration is best-effort; cached profile remains available offline.
+          });
+      }
+
       const materialized = await engine.refreshFromStore();
 
       if (cancelled) return;
@@ -137,12 +159,9 @@ export function OfflineSyncProvider({ children }: { children: ReactNode }) {
         typeof navigator !== "undefined" &&
         navigator.onLine !== false
       ) {
-        const [syncRes, profileRes] = await Promise.all([
-          fetch("/api/sync/closeouts", { credentials: "include" }).catch(
-            () => null,
-          ),
-          fetch("/api/profile", { credentials: "include" }).catch(() => null),
-        ]);
+        const syncRes = await fetch("/api/sync/closeouts", {
+          credentials: "include",
+        }).catch(() => null);
 
         if (cancelled) return;
 
@@ -162,14 +181,6 @@ export function OfflineSyncProvider({ children }: { children: ReactNode }) {
           }
         }
 
-        if (profileRes?.ok) {
-          const profileJson = (await profileRes.json().catch(() => null)) as {
-            profile?: BusinessProfileRow | null;
-          } | null;
-          if (profileJson?.profile && !cancelled) {
-            applyHydratedProfile(profileJson.profile);
-          }
-        }
       }
     }
 

@@ -2,7 +2,12 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useMemo, useState, useSyncExternalStore } from "react";
+import {
+  useCallback,
+  useMemo,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { AnalyticsPanel } from "@/components/analytics/AnalyticsPanel";
 import { CreditsPanel } from "@/components/credits/CreditsPanel";
 import {
@@ -24,6 +29,27 @@ import {
 import { SplashScreen } from "./SplashScreen";
 
 type AppTab = "home" | "analytics" | "credits";
+
+const SPLASH_SEEN_KEY = "kudilog_splash_seen_v1";
+const SPLASH_SEEN_EVENT = "kudilog:splash-seen";
+
+function subscribeToSplashState(onChange: () => void) {
+  window.addEventListener(SPLASH_SEEN_EVENT, onChange);
+  return () => window.removeEventListener(SPLASH_SEEN_EVENT, onChange);
+}
+
+function getSplashSnapshot(): boolean {
+  if (typeof window === "undefined") return true;
+  try {
+    return window.sessionStorage.getItem(SPLASH_SEEN_KEY) !== "1";
+  } catch {
+    return false;
+  }
+}
+
+function getServerSplashSnapshot(): boolean {
+  return true;
+}
 
 function splitNairaParts(amountMinor: number): {
   whole: string;
@@ -68,10 +94,23 @@ export function AppShell({
   const closeouts = localState.closeouts;
   const isDark = localState.theme === "dark";
 
-  const [showSplash, setShowSplash] = useState(true);
+  const showSplash = useSyncExternalStore(
+    subscribeToSplashState,
+    getSplashSnapshot,
+    getServerSplashSnapshot,
+  );
   const [showFabMenu, setShowFabMenu] = useState(false);
   const [showPromoBanner, setShowPromoBanner] = useState(true);
   const [activeTab, setActiveTab] = useState<AppTab>(initialTab);
+
+  const handleFinishSplash = useCallback(() => {
+    try {
+      window.sessionStorage.setItem(SPLASH_SEEN_KEY, "1");
+    } catch {
+      // Session storage is optional; the splash can still be dismissed in memory.
+    }
+    window.dispatchEvent(new Event(SPLASH_SEEN_EVENT));
+  }, []);
 
   function toggleTheme() {
     saveLocalLedgerState({
@@ -79,10 +118,6 @@ export function AppShell({
       theme: isDark ? "light" : "dark",
     });
   }
-
-  const handleFinishSplash = useCallback(() => {
-    setShowSplash(false);
-  }, []);
 
   const timeline = useMemo(() => calculateLedgerTimeline(closeouts), [closeouts]);
   const operatingDays = useMemo(
@@ -495,7 +530,7 @@ export function AppShell({
               </main>
 
               {/* Minimal Bottom Bar + Floating + FAB */}
-              <footer className="sticky bottom-0 z-20 flex items-center justify-between bg-[var(--bg-canvas)]/90 px-6 pt-3 pb-[max(1.1rem,env(safe-area-inset-bottom))] backdrop-blur-md">
+              <footer className="sticky bottom-0 z-20 flex items-center justify-between bg-[var(--bg-canvas)]/90 px-6 pt-3 pb-[max(0.5rem,calc(env(safe-area-inset-bottom)_-_0.5rem))] backdrop-blur-md">
                 <div className="flex items-center gap-7">
                   <BottomIconBtn
                     active={activeTab === "home"}

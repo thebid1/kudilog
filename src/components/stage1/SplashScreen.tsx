@@ -13,11 +13,11 @@ export function SplashScreen({ onFinish }: SplashScreenProps) {
   useEffect(() => {
     const exitTimer = window.setTimeout(() => {
       setExiting(true);
-    }, 950);
+    }, 300);
 
     const doneTimer = window.setTimeout(() => {
       onFinish();
-    }, 1280);
+    }, 600);
 
     return () => {
       window.clearTimeout(exitTimer);

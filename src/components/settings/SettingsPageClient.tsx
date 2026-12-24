@@ -451,6 +451,9 @@ export function SettingsPageClient() {
                           <p className="tabular-nums text-[12px] font-medium text-[var(--text-secondary)]">
                             v{KUDILOG_APP_VERSION}
                           </p>
+                          <p className="mt-1 text-[11px] font-semibold text-[var(--green-primary)]">
+                            A new version is being released
+                          </p>
                         </div>
                       </div>
 

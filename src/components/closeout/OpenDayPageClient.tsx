@@ -119,7 +119,7 @@ export function OpenDayPageClient({ initialDate }: OpenDayPageClientProps) {
           }}
         >
           {/* Minimal Top Bar */}
-          <header className="flex items-center justify-between px-6 pt-5 pb-3">
+          <header className="flex shrink-0 items-center justify-between px-6 pt-[max(1.5rem,env(safe-area-inset-top))] pb-3">
             <Link
               href="/"
               aria-label="Back to home"

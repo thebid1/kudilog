@@ -1,5 +1,5 @@
-const APP_SHELL_CACHE = "kudilog-shell-v1";
-const RUNTIME_CACHE = "kudilog-runtime-v1";
+const APP_SHELL_CACHE = "kudilog-shell-v0.0.2";
+const RUNTIME_CACHE = "kudilog-runtime-v0.0.2";
 const ACTIVE_CACHES = new Set([APP_SHELL_CACHE, RUNTIME_CACHE]);
 
 const PRECACHE_URLS = [
